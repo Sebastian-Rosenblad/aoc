@@ -1,6 +1,9 @@
-import { Meta, Status, Times } from './types';
+import type React from 'react';
+import type { Meta, Status, Times } from './types';
 
-const req = require.context('../challenges/years', true, /day\d+\.tsx$/);
+type ChallengeModule = { default: React.ComponentType; meta?: any };
+
+const modules = import.meta.glob<ChallengeModule>('./years/*/day[0-9][0-9].tsx', { eager: true });
 
 export interface ChallengeEntry extends Meta {
   path: string;
@@ -8,15 +11,14 @@ export interface ChallengeEntry extends Meta {
 };
 
 const extractYearDay = (key: string) => {
-  const m = key.match(/\.\/(\d{4})\/day(\d{2})\.tsx$/i);
+  const m = key.match(/\/(\d{4})\/day(\d{2})\.tsx$/i);
   if (!m) return null;
   const year = Number(m[1]);
   const day = Number(m[2]);
   return { year, day };
 };
 
-export const challenges: ChallengeEntry[] = req.keys().map((key: any) => {
-  const mod = req(key) as { default: React.ComponentType; meta?: any };
+export const challenges: ChallengeEntry[] = Object.entries(modules).map(([key, mod]) => {
   const ymd = extractYearDay(key);
   if (!ymd) throw new Error(`Invalid challenge filename: ${key}`);
 
