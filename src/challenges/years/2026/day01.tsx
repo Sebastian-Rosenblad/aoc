@@ -10,24 +10,22 @@ export default function Day01() {
     return lines;
   }
 
-  function one(input: string): string {
-    const data = parse(input);
-    let r: Record<string, number> = {};
-    data.forEach(n => {
-      r[n] = (r[n] || 0) + 1;
+  function getSortedList(input: string) {
+    let items: Record<string, number> = {};
+    parse(input).forEach(i => {
+      items[i] = (items[i] || 0) + 1;
     });
-    let most = Object.entries(r).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    return (parseInt(most[0][0], 10) * parseInt(most[1][0], 10) * parseInt(most[2][0], 10)).toString();
+    return Object.entries(items)
+      .sort((a, b) => b[1] - a[1])
+      .map(([key]) => parseInt(key, 10));
+  }
+
+  function one(input: string): string {;
+    return getSortedList(input).slice(0, 3).reduce((a, b) => a * b, 1).toString();
   }
 
   function two(input: string): string {
-    const data = parse(input);
-    let r: Record<string, number> = {};
-    data.forEach(n => {
-      r[n] = (r[n] || 0) + 1;
-    });
-    let least = Object.entries(r).sort((a, b) => a[1] - b[1]).slice(0, 3);
-    return (parseInt(least[0][0], 10) * parseInt(least[1][0], 10) * parseInt(least[2][0], 10)).toString();
+    return getSortedList(input).reverse().slice(0, 3).reduce((a, b) => a * b, 1).toString();
   }
 
   return (
