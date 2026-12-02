@@ -1,8 +1,9 @@
 import Template from '../../../components/Template.tsx';
 import type { Meta } from '../../types';
 import { real, example } from './day02.data.ts';
+import visualization from './day02.visualization.tsx';
 
-export const meta: Meta = { year: 2026, day: 2, status: 'gold', times: { one: 378, two: 827 } };
+export const meta: Meta = { year: 2026, day: 2, status: 'gold', times: { one: 378, two: 827 }, visualization };
 
 export default function Day02() {
   function parse(input: string) {
