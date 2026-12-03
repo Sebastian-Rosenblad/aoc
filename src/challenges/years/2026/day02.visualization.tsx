@@ -18,7 +18,7 @@ const COLORS: Record<string, string> = {
   v: '#8833bb',
 };
 const START_PAUSE = 500;
-const STEP_TIME = { example: 250, real: 25 };
+const STEP_TIME = { example: 500, real: 25 };
 const SEGMENTS = { example: 3, real: 10 };
 const SIZE = 700;
 const ROAD_RADIUS = 250;
