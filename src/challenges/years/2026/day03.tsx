@@ -10,17 +10,9 @@ export default function Day03() {
     return lines;
   }
 
-  function checkSquare(data: string[][], i: number, j: number, k: number) {
-    if (data[i][j] === '.') return false;
-    if (data[i + k][j] === '.') return false;
-    if (data[i][j + k] === '.') return false;
-    if (data[i + k][j + k] === '.') return false;
-    return true;
-  }
-
-  function countSquares(data: string[][], i: number, j: number, k: number): number {
+  function countSquares(data: string[][], i: number, j: number, k: number, rotate: boolean = false): number {
     let squares = 0;
-    for (let x = 0; x < k; x++) {
+    for (let x = 0; x < (rotate ? k : 1); x++) {
       if (data[i + x][j] === '.') continue;
       if (data[i + k][j + x] === '.') continue;
       if (data[i + k - x][j + k] === '.') continue;
@@ -37,9 +29,7 @@ export default function Day03() {
       for (let j = 0; j < data[i].length; j++) {
         const maxSize = Math.min(data.length - i, data[i].length - j);
         for (let k = 1; k < maxSize; k++) {
-          if (checkSquare(data, i, j, k)) {
-            solution++;
-          }
+          solution += countSquares(data, i, j, k);
         }
       }
     }
@@ -53,7 +43,7 @@ export default function Day03() {
       for (let j = 0; j < data[i].length; j++) {
         const maxSize = Math.min(data.length - i, data[i].length - j);
         for (let k = 1; k < maxSize; k++) {
-          solution += countSquares(data, i, j, k);
+          solution += countSquares(data, i, j, k, true);
         }
       }
     }
